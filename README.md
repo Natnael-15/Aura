@@ -7,6 +7,13 @@ AURA is an immersive cinematic storefront for high-end bespoke fragrances. It fe
 
 ---
 
+## Repository & Live Links
+
+- **GitHub Repository:** [https://github.com/Natnael-15/Aura](https://github.com/Natnael-15/Aura)
+- **Live Storefront Demo:** [https://decoy-rust.vercel.app](https://decoy-rust.vercel.app)
+
+---
+
 ## Design Highlights
 
 - **Cinematic Parallax Visuals:** Smooth, overlapping imagery presenting premium fragrance bottles.
@@ -32,7 +39,7 @@ Ensure you have **Node.js** (v18 or higher) installed.
 2. **Configure Environment Variables (Optional):**
    Copy `.env.example` to `.env.local` or create a `.env` file at the root:
    ```env
-   GEMINI_API_KEY=your_gemini_api_key_here
+   GEMINI_API_KEY=your_api_key_here
    ```
    *Note: If no API key is specified, the Bespoke Scent Atelier will run in Demo Mode and serve a beautifully crafted, pre-configured luxury formula.*
 
@@ -47,5 +54,5 @@ Ensure you have **Node.js** (v18 or higher) installed.
 ## Tech Stack
 
 - **Client:** React (v19), Tailwind CSS, Motion (Framer Motion), Lucide React
-- **Server:** Node.js, Express, TSX, Google GenAI SDK (Optional, for live olfactory generation)
+- **Server:** Node.js, Express, TSX, API Integration (Optional, for custom profiling generation)
 - **Bundler:** Vite
