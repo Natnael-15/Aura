@@ -1,6 +1,6 @@
 import { useState, useEffect, FormEvent } from "react";
 import { motion, useScroll, useTransform, AnimatePresence } from "motion/react";
-import { Sparkles, ArrowRight, ArrowUp, Calendar, Compass, Shield, Award, Mail, Check, Gauge, Thermometer, Droplets, FlaskConical, Sliders, Cpu, Play, ShoppingBag } from "lucide-react";
+import { Sparkles, ArrowRight, ArrowUp, Calendar, Compass, Shield, Award, Mail, Check, Gauge, Thermometer, Droplets, FlaskConical, Sliders, Cpu, Play, ShoppingBag, Wind } from "lucide-react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import ScentCard from "./components/ScentCard";
@@ -18,6 +18,7 @@ export default function App() {
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [newsletterSubscribed, setNewsletterSubscribed] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<Fragrance | null>(null);
+  const [activeScentAura, setActiveScentAura] = useState<Fragrance | null>(null);
 
   // Core interactive states for our Bento grid components
   const [featuredSize, setFeaturedSize] = useState<"50ml" | "100ml">("100ml");
@@ -155,6 +156,7 @@ export default function App() {
               onAddToCart={handleAddToCart}
               allProducts={SIGNATURE_FRAGRANCES}
               onSelectProduct={(newFrag) => setSelectedProduct(newFrag)}
+              onSprayScent={(frag) => setActiveScentAura(frag)}
             />
             {/* Minimalist architectural luxury credit footer for product detail page */}
             <footer className="bg-[#070606] border-t border-stone-950 py-16 text-center select-none">
@@ -557,6 +559,7 @@ export default function App() {
                       fragrance={frag} 
                       onAddToCart={handleAddToCart} 
                       onSelectProduct={(selected) => setSelectedProduct(selected)}
+                      onSprayScent={(frag) => setActiveScentAura(frag)}
                     />
                   </div>
                 ))}
@@ -743,24 +746,279 @@ export default function App() {
         onClearCart={() => setCart([])}
       />
 
-      {/* Scroll to Top floating anchor button */}
+      {/* Fullscreen Olfactory Aura Dispenser */}
       <AnimatePresence>
-        {showScrollTop && (
-          <motion.button
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 15 }}
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="fixed bottom-6 right-6 z-40 bg-[#0a0909]/80 text-[#e8e2d5] p-3 rounded-full border border-stone-800 backdrop-blur-md hover:border-amber-200/50 hover:bg-neutral-900 transition-all shadow-xl cursor-pointer focus:outline-none"
-            title="Return to peak altitude"
-          >
-            <ArrowUp className="w-4 h-4" />
-          </motion.button>
+        {activeScentAura && (
+          <AuraDispensationOverlay
+            fragrance={activeScentAura}
+            onClose={() => setActiveScentAura(null)}
+          />
         )}
       </AnimatePresence>
-
-
 
     </div>
   );
 }
+
+// ----------------------------------------------------------------------
+// ATMOSPHERIC OLFACTORY DISPENSATION COMPONENTRY
+// ----------------------------------------------------------------------
+
+interface OlfactoryMistCanvasProps {
+  color: string;
+  density: number;
+}
+
+function OlfactoryMistCanvas({ color, density }: OlfactoryMistCanvasProps) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let animationId: number;
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+
+    const handleResize = () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    };
+    window.addEventListener("resize", handleResize);
+
+    const particleCount = 18;
+    const particles: Array<{
+      x: number;
+      y: number;
+      radius: number;
+      vx: number;
+      vy: number;
+      alpha: number;
+      targetAlpha: number;
+      angle: number;
+      spinSpeed: number;
+    }> = [];
+
+    for (let i = 0; i < particleCount; i++) {
+      particles.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        radius: 140 + Math.random() * 220,
+        vx: (Math.random() - 0.5) * 0.7,
+        vy: (Math.random() - 0.5) * 0.7,
+        alpha: 0,
+        targetAlpha: 0.08 + Math.random() * 0.12,
+        angle: Math.random() * Math.PI * 2,
+        spinSpeed: (Math.random() - 0.5) * 0.002,
+      });
+    }
+
+    const draw = () => {
+      ctx.clearRect(0, 0, width, height);
+
+      const bgGrad = ctx.createRadialGradient(
+        width / 2,
+        height / 2,
+        10,
+        width / 2,
+        height / 2,
+        Math.max(width, height) * 0.8
+      );
+      bgGrad.addColorStop(0, "#080706");
+      bgGrad.addColorStop(1, "#020202");
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, width, height);
+
+      particles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.angle += p.spinSpeed;
+
+        if (p.x < -p.radius) p.x = width + p.radius;
+        if (p.x > width + p.radius) p.x = -p.radius;
+        if (p.y < -p.radius) p.y = height + p.radius;
+        if (p.y > height + p.radius) p.y = -p.radius;
+
+        p.alpha += (p.targetAlpha * density - p.alpha) * 0.04;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.angle);
+        
+        const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, p.radius);
+        grad.addColorStop(0, color);
+        grad.addColorStop(0.3, color + "55");
+        grad.addColorStop(0.7, color + "15");
+        grad.addColorStop(1, "transparent");
+
+        ctx.fillStyle = grad;
+        ctx.globalAlpha = p.alpha;
+        ctx.beginPath();
+        ctx.arc(0, 0, p.radius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
+
+      animationId = requestAnimationFrame(draw);
+    };
+
+    draw();
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+      cancelAnimationFrame(animationId);
+    };
+  }, [color, density]);
+
+  return <canvas ref={canvasRef} className="absolute inset-0 w-full h-full pointer-events-none" />;
+}
+
+interface AuraDispensationOverlayProps {
+  fragrance: Fragrance;
+  onClose: () => void;
+}
+
+function AuraDispensationOverlay({ fragrance, onClose }: AuraDispensationOverlayProps) {
+  const [dispersionProgress, setDispersionProgress] = useState(0);
+  const [stage, setStage] = useState<"top" | "heart" | "base" | "complete">("top");
+
+  useEffect(() => {
+    const progressInterval = setInterval(() => {
+      setDispersionProgress((prev) => {
+        if (prev >= 100) {
+          clearInterval(progressInterval);
+          return 100;
+        }
+        return prev + 1;
+      });
+    }, 45);
+
+    const t1 = setTimeout(() => setStage("heart"), 1800);
+    const t2 = setTimeout(() => setStage("base"), 3600);
+    const t3 = setTimeout(() => setStage("complete"), 5400);
+
+    return () => {
+      clearInterval(progressInterval);
+      clearTimeout(t1);
+      clearTimeout(t2);
+      clearTimeout(t3);
+    };
+  }, []);
+
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.5 }}
+      className="fixed inset-0 z-[100] flex flex-col items-center justify-center p-6 bg-black/95 backdrop-blur-3xl overflow-hidden select-none"
+    >
+      <OlfactoryMistCanvas color={fragrance.fluidColor} density={stage === "complete" ? 0.35 : 0.85} />
+
+      <div className="max-w-xl w-full relative z-10 text-center space-y-12 bg-[#0A0A0A]/40 border border-white/5 p-8 md:p-12 backdrop-blur-md shadow-3xl">
+        <button
+          onClick={onClose}
+          className="absolute top-4 right-4 text-white/30 hover:text-white/80 transition-colors w-8 h-8 flex items-center justify-center border border-white/5 hover:border-white/15 cursor-pointer focus:outline-none"
+        >
+          ✕
+        </button>
+
+        <div className="space-y-1.5">
+          <span className="font-mono text-[9px] tracking-[0.4em] text-amber-500 uppercase block">
+            Atmospheric Sillage Dispersion
+          </span>
+          <h2 className="font-serif text-3xl md:text-4xl text-[#e8e2d5] tracking-[0.1em] uppercase font-light">
+            {fragrance.name}
+          </h2>
+          <span className="font-mono text-[8px] tracking-[0.25em] text-white/30 uppercase block">
+            {fragrance.collection} • Allocation {fragrance.year}
+          </span>
+        </div>
+
+        <div className="space-y-6 text-left">
+          <div className="flex justify-between items-baseline font-mono text-[8.5px] text-white/40 tracking-wider uppercase border-b border-white/5 pb-2">
+            <span>Olfactory Evaporation Sequence</span>
+            <span className="text-amber-500/80 animate-pulse">
+              {stage === "top" ? "Top Notes Floating" : 
+               stage === "heart" ? "Heart Core Evaporating" : 
+               stage === "base" ? "Base Trail Lingering" : 
+               "Atmosphere Established"}
+            </span>
+          </div>
+
+          <div className="space-y-4">
+            <div className={`transition-all duration-500 flex items-start space-x-4 ${stage === "top" ? "opacity-100 scale-100" : "opacity-35 scale-[0.98]"}`}>
+              <div className={`p-2 border rounded-none shrink-0 ${stage === "top" ? "border-amber-500/30 bg-amber-500/5 text-amber-500" : "border-white/5 text-white/30"}`}>
+                <Wind className="w-4 h-4" />
+              </div>
+              <div className="space-y-1">
+                <div className="flex items-center space-x-2">
+                  <span className="font-mono text-[8px] tracking-widest uppercase text-white/50">Top Notes</span>
+                  {stage === "top" && <span className="w-1 h-1 rounded-full bg-amber-500 animate-ping" />}
+                </div>
+                <p className="font-serif text-sm text-[#e8e2d5] font-light leading-snug">
+                  {fragrance.topNotes.join(" • ")}
+                </p>
+              </div>
+            </div>
+
+            <div className={`transition-all duration-500 flex items-start space-x-4 ${(stage === "heart" || stage === "top") ? (stage === "heart" ? "opacity-100 scale-100" : "opacity-20") : "opacity-35 scale-[0.98]"}`}>
+              <div className={`p-2 border rounded-none shrink-0 ${(stage === "heart") ? "border-amber-500/30 bg-amber-500/5 text-amber-500" : "border-white/5 text-white/30"}`}>
+                <Droplets className="w-4 h-4" />
+              </div>
+              <div className="space-y-1">
+                <div className="flex items-center space-x-2">
+                  <span className="font-mono text-[8px] tracking-widest uppercase text-white/50">Heart Core</span>
+                  {stage === "heart" && <span className="w-1 h-1 rounded-full bg-amber-500 animate-ping" />}
+                </div>
+                <p className="font-serif text-sm text-[#e8e2d5] font-light leading-snug">
+                  {fragrance.heartNotes.join(" • ")}
+                </p>
+              </div>
+            </div>
+
+            <div className={`transition-all duration-500 flex items-start space-x-4 ${stage === "base" ? "opacity-100 scale-100" : (stage === "complete" ? "opacity-35 scale-[0.98]" : "opacity-20")}`}>
+              <div className={`p-2 border rounded-none shrink-0 ${stage === "base" ? "border-amber-500/30 bg-amber-500/5 text-amber-500" : "border-white/5 text-white/30"}`}>
+                <FlaskConical className="w-4 h-4" />
+              </div>
+              <div className="space-y-1">
+                <div className="flex items-center space-x-2">
+                  <span className="font-mono text-[8px] tracking-widest uppercase text-white/50">Base Trail</span>
+                  {stage === "base" && <span className="w-1 h-1 rounded-full bg-amber-500 animate-ping" />}
+                </div>
+                <p className="font-serif text-sm text-[#e8e2d5] font-light leading-snug">
+                  {fragrance.baseNotes.join(" • ")}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="flex flex-col items-center space-y-3">
+          <div className="w-full h-[2px] bg-stone-900 overflow-hidden relative">
+            <motion.div
+              className="h-full bg-amber-500"
+              initial={{ width: 0 }}
+              animate={{ width: `${dispersionProgress}%` }}
+              transition={{ ease: "easeOut" }}
+            />
+          </div>
+          <div className="flex justify-between w-full font-mono text-[7.5px] text-white/30 tracking-widest uppercase">
+            <span>Sillage Density</span>
+            <span className="text-white/60 font-medium">{dispersionProgress}%</span>
+          </div>
+        </div>
+
+        <button
+          onClick={onClose}
+          className="w-full py-4 border border-white/10 hover:border-white/35 bg-transparent hover:bg-white/5 text-[#e8e2d5] font-mono text-[9px] tracking-[0.25em] uppercase transition-all duration-300 cursor-pointer focus:outline-none rounded-none"
+        >
+          {stage === "complete" ? "Dismiss Atmosphere" : "Skip Olfactory Sequence"}
+        </button>
+      </div>
+    </motion.div>
+  );
+}
+

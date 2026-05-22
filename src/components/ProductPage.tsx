@@ -9,6 +9,7 @@ interface ProductPageProps {
   onAddToCart: (fragrance: Fragrance, volume: string, price: number) => void;
   allProducts: Fragrance[];
   onSelectProduct: (fragrance: Fragrance) => void;
+  onSprayScent?: (fragrance: Fragrance) => void;
 }
 
 interface MistParticle {
@@ -27,7 +28,8 @@ export default function ProductPage({
   onClose,
   onAddToCart,
   allProducts,
-  onSelectProduct
+  onSelectProduct,
+  onSprayScent
 }: ProductPageProps) {
   const [activeSize, setActiveSize] = useState<"50ml" | "100ml">("100ml");
   const [particles, setParticles] = useState<MistParticle[]>([]);
@@ -44,25 +46,27 @@ export default function ProductPage({
   // Virtual spray atomizer routine
   const triggerAtomizer = () => {
     const freshParticles: MistParticle[] = [];
-    const color = fragrance.id === "aether" ? "rgba(224, 242, 254, 0.45)" :
-                  fragrance.id === "santal-nuit" ? "rgba(251, 191, 36, 0.45)" :
-                  fragrance.id === "vert-desert" ? "rgba(167, 243, 208, 0.45)" :
-                  "rgba(251, 113, 133, 0.45)";
+    const color = fragrance.fluidColor; // Use fluid color directly!
 
     for (let i = 0; i < 35; i++) {
        freshParticles.push({
         id: `pp-part-${Date.now()}-${i}-${Math.random()}`,
         x: 0,
         y: -150,
-        vx: (Math.random() - 0.5) * 6,
-        vy: -3 - Math.random() * 5.2,
-        scale: 8 + Math.random() * 16,
-        opacity: 0.85,
+        vx: (Math.random() - 0.5) * 5.6,
+        vy: -2.5 - Math.random() * 4.8,
+        scale: 8 + Math.random() * 14,
+        opacity: 0.8,
         color: color
       });
     }
 
     setParticles(freshParticles);
+
+    // Call the global spray handler if provided
+    if (onSprayScent) {
+      onSprayScent(fragrance);
+    }
 
     let startTime = Date.now();
     const tick = () => {
@@ -78,7 +82,7 @@ export default function ProductPage({
             vy: p.vy * 0.95, // air friction resistance
             vx: p.vx * 0.94,
             opacity: Math.max(0, p.opacity - 0.01),
-            scale: p.scale + 0.4
+            scale: p.scale + 0.55
           }))
         );
         requestAnimationFrame(tick);
@@ -143,13 +147,14 @@ export default function ProductPage({
                   {particles.map((p) => (
                     <span
                       key={p.id}
-                      className="absolute rounded-full blur-[4px] mix-blend-screen"
+                      className="absolute rounded-full pointer-events-none mix-blend-screen"
                       style={{
                         transform: `translate3d(${p.x}px, ${p.y}px, 0px) scale(${p.scale / 10})`,
                         opacity: p.opacity,
-                        backgroundColor: p.color,
-                        width: "25px",
-                        height: "25px"
+                        background: `radial-gradient(circle, ${p.color} 0%, transparent 70%)`,
+                        width: "50px",
+                        height: "50px",
+                        filter: "blur(6px)"
                       }}
                     />
                   ))}

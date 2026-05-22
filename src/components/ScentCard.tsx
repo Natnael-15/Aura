@@ -7,6 +7,7 @@ interface ScentCardProps {
   fragrance: Fragrance;
   onAddToCart: (fragrance: Fragrance, volume: string, price: number) => void;
   onSelectProduct?: (fragrance: Fragrance) => void;
+  onSprayScent?: (fragrance: Fragrance) => void;
 }
 
 interface ScentMistParticle {
@@ -20,7 +21,7 @@ interface ScentMistParticle {
   color: string;
 }
 
-export default function ScentCard({ fragrance, onAddToCart, onSelectProduct }: ScentCardProps) {
+export default function ScentCard({ fragrance, onAddToCart, onSelectProduct, onSprayScent }: ScentCardProps) {
   const [activeSize, setActiveSize] = useState<"50ml" | "100ml">("100ml");
   const [showStoryDetail, setShowStoryDetail] = useState(false);
   const [particles, setParticles] = useState<ScentMistParticle[]>([]);
@@ -32,35 +33,38 @@ export default function ScentCard({ fragrance, onAddToCart, onSelectProduct }: S
   const calculatedPrice = activeSize === "100ml" ? fragrance.price : Math.round(fragrance.price * 0.65);
 
   // Trigger Scent Sprayer particles
-  const handleTriggerSpray = () => {
+  const handleTriggerSpray = (e: React.MouseEvent) => {
+    e.stopPropagation(); // Avoid triggering card details select
     const freshParticles: ScentMistParticle[] = [];
-    const color = fragrance.id === "aether" ? "rgba(220, 235, 255, 0.4)" :
-                  fragrance.id === "santal-nuit" ? "rgba(235, 190, 110, 0.4)" :
-                  fragrance.id === "vert-desert" ? "rgba(180, 225, 170, 0.4)" :
-                  "rgba(255, 120, 150, 0.4)";
+    const color = fragrance.fluidColor; // Use fluid color directly!
 
-    for (let i = 0; i < 28; i++) {
+    for (let i = 0; i < 30; i++) {
       freshParticles.push({
         id: `sc-part-${Date.now()}-${i}-${Math.random()}`,
         // Start position is near the nozzle (top center of the card item)
         x: 0,
         y: -140,
         // Velocity vectors (spraying outward and fading up)
-        vx: (Math.random() - 0.5) * 5.2,
-        vy: -2 - Math.random() * 4.8,
-        scale: 6 + Math.random() * 14,
-        opacity: 0.82,
+        vx: (Math.random() - 0.5) * 4.8,
+        vy: -1.5 - Math.random() * 4.2,
+        scale: 8 + Math.random() * 12,
+        opacity: 0.78,
         color: color
       });
     }
 
     setParticles(freshParticles);
 
+    // Call the global spray handler if provided
+    if (onSprayScent) {
+      onSprayScent(fragrance);
+    }
+
     // Dynamic physics updater loop
     let startTime = Date.now();
     const tick = () => {
       const elapsed = Date.now() - startTime;
-      if (elapsed > 1600) {
+      if (elapsed > 1800) {
         setParticles([]);
       } else {
         setParticles((prev) =>
@@ -68,10 +72,10 @@ export default function ScentCard({ fragrance, onAddToCart, onSelectProduct }: S
             ...p,
             x: p.x + p.vx,
             y: p.y + p.vy,
-            vy: p.vy * 0.96, // Drag factor
+            vy: p.vy * 0.95, // Drag factor
             vx: p.vx * 0.94, // Drag factor
-            opacity: Math.max(0, p.opacity - 0.012),
-            scale: p.scale + 0.35 // Dispersion rate
+            opacity: Math.max(0, p.opacity - 0.01),
+            scale: p.scale + 0.45 // Dispersion rate
           }))
         );
         requestAnimationFrame(tick);
@@ -100,13 +104,14 @@ export default function ScentCard({ fragrance, onAddToCart, onSelectProduct }: S
           {particles.map((p) => (
             <span
               key={p.id}
-              className="absolute rounded-full blur-[4px] mix-blend-screen"
+              className="absolute rounded-full pointer-events-none mix-blend-screen"
               style={{
                 transform: `translate3d(${p.x}px, ${p.y}px, 0px) scale(${p.scale / 10})`,
                 opacity: p.opacity,
-                backgroundColor: p.color,
-                width: "20px",
-                height: "20px"
+                background: `radial-gradient(circle, ${p.color} 0%, transparent 70%)`,
+                width: "45px",
+                height: "45px",
+                filter: "blur(6px)"
               }}
             />
           ))}
