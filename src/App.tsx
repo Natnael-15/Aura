@@ -1,4 +1,4 @@
-import { useState, useEffect, FormEvent } from "react";
+import { useState, useEffect, useRef, FormEvent } from "react";
 import { motion, useScroll, useTransform, AnimatePresence } from "motion/react";
 import { Sparkles, ArrowRight, ArrowUp, Calendar, Compass, Shield, Award, Mail, Check, Gauge, Thermometer, Droplets, FlaskConical, Sliders, Cpu, Play, ShoppingBag, Wind } from "lucide-react";
 import Navbar from "./components/Navbar";
