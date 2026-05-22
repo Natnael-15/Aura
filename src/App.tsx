@@ -9,6 +9,7 @@ import CartDrawer from "./components/CartDrawer";
 import ProductPage from "./components/ProductPage";
 import { SIGNATURE_FRAGRANCES } from "./data";
 import { CartItem, Fragrance, BespokeScentResponse } from "./types";
+import distilleryImg from "@/assets/Perfume_bottle_on_frozen_moss_202605222336.jpeg";
 
 export default function App() {
   const [cart, setCart] = useState<CartItem[]>([]);
@@ -527,20 +528,19 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* 4. SCENT AI FORMULATOR LAUNCHER TILE (col-span-12 lg:col-span-8) */}
-                <div id="neuro-formulator-bento-tile" className="col-span-12 lg:col-span-8 border border-white/10 bg-gradient-to-r from-[#111111] via-[#151515] to-[#251b14] p-6 md:p-8 flex flex-col md:flex-row justify-between items-center gap-6 relative overflow-hidden group shadow-2xl">
-                  {/* Glowing background representation */}
-                  <div className="absolute right-0 top-0 bottom-0 w-2/3 bg-radial-[circle_at_right] from-amber-600/10 to-transparent pointer-events-none" />
-
+                {/* 4. BESPOKE SCENT ATELIER LAUNCHER TILE (col-span-12 lg:col-span-8) */}
+                <div className="col-span-12 lg:col-span-8 bg-[#111111] border border-white/5 p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 relative overflow-hidden group">
+                  <div className="absolute inset-0 bg-gradient-to-r from-amber-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+                  
                   <div className="space-y-3 relative z-10 max-w-lg">
                     <span className="font-mono text-[8px] tracking-[0.35em] text-amber-500 uppercase block">
-                      SCENT AI ATELIER SUITE
+                      OLFACTORY ATELIER SUITE
                     </span>
                     <h3 className="font-serif text-xl md:text-2xl text-white tracking-wide uppercase font-light leading-normal">
-                      Formulate Molecular Ratios
+                      Formulate Bespoke Profiles
                     </h3>
                     <p className="font-sans text-xs text-white/50 leading-relaxed font-light">
-                      Unlock your subconscious olfactory profile in real-time. Utilizing server-side Gemini AI models, our machine learning compounded system evaluates visual archetypes, atmospheric memory, and neurological targets to build bespoke formulas.
+                      Unlock your subconscious olfactory profile in real-time. Our custom sensory profiling system evaluates visual archetypes, atmospheric memory, and sensory targets to build bespoke formulas.
                     </p>
                   </div>
 
@@ -551,7 +551,7 @@ export default function App() {
                     }}
                     className="bg-amber-500 hover:bg-amber-450 text-black px-6 py-4 rounded-none font-mono text-[10px] tracking-widest uppercase transition-all shadow-xl font-semibold cursor-pointer shrink-0 flex items-center hover:scale-[1.02] active:scale-[0.98] text-center"
                   >
-                    <Cpu className="w-3.5 h-3.5 mr-2 animate-pulse" />
+                    <Sparkles className="w-3.5 h-3.5 mr-2" />
                     Initiate Evaluation Session
                   </button>
                 </div>
@@ -572,7 +572,7 @@ export default function App() {
           })()}
         </section>
 
-        {/* SECTION B: SCENT AI ATELIER (Express Gemini AI Backend integrated wizard) */}
+        {/* SECTION B: SCENT ATELIER (Bespoke Olfactory Profiler) */}
         <BespokeCreator onAddBespokeToCart={handleAddBespokeToCart} />
 
         {/* SECTION C: EXQUISITE MATRICES PHILOSOPHY PANEL */}
@@ -622,7 +622,7 @@ export default function App() {
             <div className="lg:col-span-5 relative flex justify-center">
               <div className="w-[280px] md:w-[350px] aspect-[4/5] relative rounded-none overflow-hidden border border-white/10 shadow-2xl">
                 <img
-                  src="https://images.unsplash.com/photo-1518098268026-4e43a1a009de?auto=format&fit=crop&q=80&w=800"
+                  src={distilleryImg}
                   alt="AURA Distillery Instruments"
                   referrerPolicy="no-referrer"
                   className="absolute inset-0 w-full h-full object-cover opacity-35 mix-blend-luminosity filter contrast-125"

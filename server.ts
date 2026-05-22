@@ -10,9 +10,9 @@ const PORT = 3000;
 
 app.use(express.json());
 
-// Lazy-initialized Gemini API client
+// Lazy-initialized AI model client
 let aiClient: GoogleGenAI | null = null;
-function getGeminiClient(): GoogleGenAI {
+function getAIClient(): GoogleGenAI {
   if (!aiClient) {
     const key = process.env.GEMINI_API_KEY;
     if (!key) {
@@ -22,7 +22,7 @@ function getGeminiClient(): GoogleGenAI {
       apiKey: key,
       httpOptions: {
         headers: {
-          'User-Agent': 'aistudio-build'
+          'User-Agent': 'aura-storefront'
         }
       }
     });
@@ -58,7 +58,7 @@ app.post("/api/scent-match", async (req: express.Request, res: express.Response)
       });
     }
 
-    const ai = getGeminiClient();
+    const ai = getAIClient();
     const prompt = `You are an elite, world-class luxury French Master Perfumer and Scent Curator.
 A client comes to you for a bespoke fragrance creation based on their preferences:
 - Mood descriptor: "${answers.mood || 'Mysterious & Reserved'}"
@@ -93,13 +93,13 @@ Ensure the output is valid JSON. Do not write any markdown code fences. Respond 
     });
 
     const responseText = response.text || "";
-    // Clean up code fences just in case Gemini wrote them
+    // Clean up markdown code blocks if returned
     const cleanJson = responseText.replace(/```json/g, "").replace(/```/g, "").trim();
     const scentData = JSON.parse(cleanJson);
     return res.json({ ...scentData, apiKeyMissing: false });
 
   } catch (err: any) {
-    console.error("Gemini API Error:", err);
+    console.error("Olfactory model API Error:", err);
     return res.status(500).json({ error: "Failed to generate scent: " + err.message });
   }
 });

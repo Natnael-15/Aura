@@ -177,7 +177,7 @@ export default function ProductPage({
               >
                 <div className="absolute inset-x-0 bottom-4 h-12 bg-black/80 blur-2xl rounded-full scale-75 opacity-90" />
                 <img
-                  src={fragrance.imageSrc || "/src/assets/images/regenerated_image_1779465711048.png"}
+                  src={fragrance.imageSrc || "/src/assets/images/aura_luxury_perfume.png"}
                   alt={fragrance.name}
                   referrerPolicy="no-referrer"
                   className="w-[200px] md:w-[240px] h-[260px] md:h-[320px] object-contain drop-shadow-[0_30px_60px_rgba(0,0,0,0.9)]"

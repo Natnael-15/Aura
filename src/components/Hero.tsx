@@ -3,6 +3,13 @@ import { motion, useScroll, useTransform, AnimatePresence } from "motion/react";
 import { ArrowDown, HelpCircle, Sparkles } from "lucide-react";
 import { SIGNATURE_FRAGRANCES } from "../data";
 import { Fragrance } from "../types";
+import aetherEspritImg from "@/assets/Perfume_bottle_on_frozen_moss_202605222336.jpeg";
+import santalNuitImg from "@/assets/Perfume_bottle_with_walnut_wood_202605222336.jpeg";
+import vertDesertImg from "@/assets/Perfume_bottle_in_desert_sand_202605222336.jpeg";
+import epineNoireImg from "@/assets/Perfume_bottle_with_roses_202605222336.jpeg";
+import santalAmbreImg from "@/assets/Luxury_perfume_bottle_SANTAL_AMBRÉ_202605222336.jpeg";
+import auraEsmeraldaImg from "@/assets/Perfume_bottle_with_fig_leaves_202605222336.jpeg";
+import aetherPurImg from "@/assets/Luxury_perfume_bottle_AETHER_PUR_202605222336.jpeg";
 
 interface HeroProps {
   onSelectProduct: (fragrance: Fragrance) => void;
@@ -35,13 +42,12 @@ export default function Hero({ onSelectProduct }: HeroProps) {
     }
   };
 
-  // Define our 7 exquisite bottles for the money-spread fan effect!
   const HERO_FAN_BOTTLES = [
     {
       id: "left-3",
       name: "SANTAL AMBRÉ",
       year: "2023",
-      imageSrc: "https://images.unsplash.com/photo-1519669556878-63bdad8a1a49?auto=format&fit=crop&q=80&w=800",
+      imageSrc: santalAmbreImg,
       targetId: "santal-ambre",
       offsetX: -480,
       translateY: 85,
@@ -53,7 +59,7 @@ export default function Hero({ onSelectProduct }: HeroProps) {
       id: "left-2",
       name: "VERT DÉSERT",
       year: "2025",
-      imageSrc: "https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&q=80&w=800",
+      imageSrc: vertDesertImg,
       targetId: "vert-desert",
       offsetX: -320,
       translateY: 40,
@@ -65,7 +71,7 @@ export default function Hero({ onSelectProduct }: HeroProps) {
       id: "left-1",
       name: "SANTAL NUIT",
       year: "2023",
-      imageSrc: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&q=80&w=800",
+      imageSrc: santalNuitImg,
       targetId: "santal-nuit",
       offsetX: -160,
       translateY: 10,
@@ -77,7 +83,7 @@ export default function Hero({ onSelectProduct }: HeroProps) {
       id: "center-0",
       name: "AURA ESMERALDA",
       year: "2024",
-      imageSrc: "/src/assets/images/regenerated_image_1779465711048.png",
+      imageSrc: auraEsmeraldaImg,
       targetId: "aura-esmeralda",
       offsetX: 0,
       translateY: -20,
@@ -89,7 +95,7 @@ export default function Hero({ onSelectProduct }: HeroProps) {
       id: "right-1",
       name: "L'ÉPINE NOIRE",
       year: "2024",
-      imageSrc: "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&q=80&w=800",
+      imageSrc: epineNoireImg,
       targetId: "epine-noire",
       offsetX: 160,
       translateY: 10,
@@ -101,7 +107,7 @@ export default function Hero({ onSelectProduct }: HeroProps) {
       id: "right-2",
       name: "AETHER ESPRIT",
       year: "2024",
-      imageSrc: "https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?auto=format&fit=crop&q=80&w=800",
+      imageSrc: aetherEspritImg,
       targetId: "aether",
       offsetX: 320,
       translateY: 40,
@@ -113,7 +119,7 @@ export default function Hero({ onSelectProduct }: HeroProps) {
       id: "right-3",
       name: "AETHER PUR",
       year: "2024",
-      imageSrc: "https://images.unsplash.com/photo-1557170334-a9632e77c6e4?auto=format&fit=crop&q=80&w=800",
+      imageSrc: aetherPurImg,
       targetId: "aether-pur",
       offsetX: 480,
       translateY: 85,

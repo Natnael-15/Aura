@@ -64,7 +64,7 @@ export default function Navbar({ onCartOpen, cartCount }: NavbarProps) {
             id="nav-link-atelier"
             className="font-sans text-xs tracking-[0.2em] uppercase text-stone-300 hover:text-[#e8e2d5] transition-colors cursor-pointer relative py-1 after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-amber-100/50 after:transition-all hover:after:w-full"
           >
-            Scent AI Atelier
+            Scent Atelier
           </button>
           <button
             onClick={() => scrollToSection("philosophie")}
@@ -118,7 +118,7 @@ export default function Navbar({ onCartOpen, cartCount }: NavbarProps) {
             onClick={() => scrollToSection("atelier")}
             className="font-sans text-xs tracking-[0.2em] uppercase text-stone-400 hover:text-white"
           >
-            Scent AI Atelier
+            Scent Atelier
           </button>
           <button
             onClick={() => scrollToSection("philosophie")}

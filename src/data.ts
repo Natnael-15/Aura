@@ -1,4 +1,11 @@
 import { Fragrance } from "./types";
+import aetherEspritImg from "@/assets/Perfume_bottle_on_frozen_moss_202605222336.jpeg";
+import santalNuitImg from "@/assets/Perfume_bottle_with_walnut_wood_202605222336.jpeg";
+import vertDesertImg from "@/assets/Perfume_bottle_in_desert_sand_202605222336.jpeg";
+import epineNoireImg from "@/assets/Perfume_bottle_with_roses_202605222336.jpeg";
+import santalAmbreImg from "@/assets/Luxury_perfume_bottle_SANTAL_AMBRÉ_202605222336.jpeg";
+import auraEsmeraldaImg from "@/assets/Perfume_bottle_with_fig_leaves_202605222336.jpeg";
+import aetherPurImg from "@/assets/Luxury_perfume_bottle_AETHER_PUR_202605222336.jpeg";
 
 export const SIGNATURE_FRAGRANCES: Fragrance[] = [
   {
@@ -17,7 +24,7 @@ export const SIGNATURE_FRAGRANCES: Fragrance[] = [
     story: "Born from an expedition to the high, frozen plateaus of the Arctic circle. Aether Esprit captures the absolute absence of sensory clutter—yielding an pristine, architectural wood-and-ice signature that hovers close to the skin with quiet steel authority.",
     fluidColor: "#e6ecf2",
     bgGrad: "from-slate-900 to-sky-950/20",
-    imageSrc: "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&q=80&w=800",
+    imageSrc: aetherEspritImg,
     intensity: "Ethereal & Crisp (4/10)",
     year: 2024
   },
@@ -37,7 +44,7 @@ export const SIGNATURE_FRAGRANCES: Fragrance[] = [
     story: "Designed to reflect the mood of a private club in Saint-Germain-des-Prés at 3:00 AM. Encased in heavy tinted obsidian glass, its scent profile relies on double-aged Sandalwood cores and cured tobacco leaf oils from isolated family estates.",
     fluidColor: "#ad875c",
     bgGrad: "from-stone-900 to-amber-950/20",
-    imageSrc: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&q=80&w=800",
+    imageSrc: santalNuitImg,
     intensity: "Enveloping & Deep (8/10)",
     year: 2023
   },
@@ -57,7 +64,7 @@ export const SIGNATURE_FRAGRANCES: Fragrance[] = [
     story: "Inspired by the high deserts of New Mexico at twilight, when the glowing sandstone rocks cool rapidly, releasing centuries of minerals to the wind. Each bottle includes hand-harvested wild sage distillates.",
     fluidColor: "#d5ddcc",
     bgGrad: "from-neutral-900 to-emerald-950/20",
-    imageSrc: "https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&q=80&w=800",
+    imageSrc: vertDesertImg,
     intensity: "Resinous & Intimate (6/10)",
     year: 2025
   },
@@ -77,7 +84,7 @@ export const SIGNATURE_FRAGRANCES: Fragrance[] = [
     story: "Forged in the shadow of absolute darkness. By utilizing Damascus Rose distillates steeped in Turkish plum brandy, we've created a deep floral heart that is completely enveloped by dark, smoky resins from isolated wood agar wood reserves.",
     fluidColor: "#612c2a",
     bgGrad: "from-stone-900 to-rose-950/20",
-    imageSrc: "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&q=80&w=800",
+    imageSrc: epineNoireImg,
     intensity: "Hypnotic & Magnetic (9/10)",
     year: 2024
   },
@@ -97,7 +104,7 @@ export const SIGNATURE_FRAGRANCES: Fragrance[] = [
     story: "Conceived during a summer evening near the shores of the Mediterranean, where warmth clings tightly to the stone facades. To construct its core, sweet resinous tear oils are macerated under solar heat for six months before blending.",
     fluidColor: "#d6a15c",
     bgGrad: "from-amber-950 to-stone-900/40",
-    imageSrc: "https://images.unsplash.com/photo-1519669556878-63bdad8a1a49?auto=format&fit=crop&q=80&w=800",
+    imageSrc: santalAmbreImg,
     intensity: "Warm & Luminous (7/10)",
     year: 2023
   },
@@ -117,7 +124,7 @@ export const SIGNATURE_FRAGRANCES: Fragrance[] = [
     story: "A study on the rare emerald tones found in early summer botanical reserves. Designed to convey a moist, dew-kissed leaves atmosphere, it uses a unique extraction of galbanum resin to simulate cold forest glasshouses.",
     fluidColor: "#2a4d33",
     bgGrad: "from-emerald-950 to-neutral-900/40",
-    imageSrc: "/src/assets/images/regenerated_image_1779465711048.png",
+    imageSrc: auraEsmeraldaImg,
     intensity: "Bright & Verdant (5/10)",
     year: 2024
   },
@@ -137,18 +144,18 @@ export const SIGNATURE_FRAGRANCES: Fragrance[] = [
     story: "Compounded using cutting-edge supercritical CO2 extractions of cold mountain cedarwood and Iris root. Created to reflect the sensory experience of standing on a silent high alpine peak surrounded by pristine ice and clean air.",
     fluidColor: "#cbd5e1",
     bgGrad: "from-slate-900 to-zinc-900/30",
-    imageSrc: "https://images.unsplash.com/photo-1557170334-a9632e77c6e4?auto=format&fit=crop&q=80&w=800",
+    imageSrc: aetherPurImg,
     intensity: "Clean & Airy (3/10)",
     year: 2024
   }
 ];
 
 export const IMMERSIVE_INGREDIENT_BACKGROUNDS = {
-  aether: "https://images.unsplash.com/photo-1518098268026-4e43a1a009de?auto=format&fit=crop&q=80&w=1400", // Ice/high peaks clouds
-  santal: "https://images.unsplash.com/photo-1541532713592-79a0317b6b77?auto=format&fit=crop&q=80&w=1400", // Velvet moody smoke wood
-  desert: "https://images.unsplash.com/photo-1621360841013-c7683c659ec6?auto=format&fit=crop&q=80&w=1400", // Hot sand/sage dunes
-  epine: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&q=80&w=1400",    // Deep dark rose textures
-  santalAmbre: "https://images.unsplash.com/photo-1541532713592-79a0317b6b77?auto=format&fit=crop&q=80&w=1400",
-  auraEsmeralda: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&q=80&w=1400",
-  aetherPur: "https://images.unsplash.com/photo-1518098268026-4e43a1a009de?auto=format&fit=crop&q=80&w=1400"
+  aether: aetherEspritImg,
+  santal: santalNuitImg,
+  desert: vertDesertImg,
+  epine: epineNoireImg,
+  santalAmbre: santalAmbreImg,
+  auraEsmeralda: auraEsmeraldaImg,
+  aetherPur: aetherPurImg
 };

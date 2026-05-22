@@ -98,7 +98,7 @@ export default function CartDrawer({
                   <div>
                     <h4 className="font-serif text-sm tracking-widest text-white/80 uppercase font-light">Your Bag is Empty</h4>
                     <p className="font-sans text-[11px] text-white/40 font-light mt-1.5 max-w-xs leading-normal">
-                      Explore our signature collection or access the Scent AI Atelier to formulate a bespoke matrix.
+                      Explore our signature collection or access the Scent Atelier to formulate a bespoke matrix.
                     </p>
                   </div>
                 </div>
@@ -127,7 +127,7 @@ export default function CartDrawer({
                             />
                           )}
                           <span className="font-mono text-[7px] text-stone-500 uppercase relative z-10">
-                            {isBespoke ? "AI BLEND" : "LOT"}
+                            {isBespoke ? "BESPOKE" : "LOT"}
                           </span>
                         </div>
 

@@ -190,15 +190,15 @@ export default function BespokeCreator({ onAddBespokeToCart }: BespokeCreatorPro
       <div className="max-w-4xl mx-auto px-6 md:px-12 relative z-10">
         <div className="text-center space-y-4 mb-16 md:mb-20">
           <span className="font-mono text-[9px] tracking-[0.4em] text-stone-500 uppercase">
-            L'ATELIER MULTISENSORIEL • SCENT AI
+            L'ATELIER MULTISENSORIEL • BESPOKE LAB
           </span>
           <h2 className="font-serif text-3xl md:text-5xl text-[#e8e2d5] tracking-[0.08em] uppercase font-light">
-            Scent AI Atelier
+            Scent Atelier
           </h2>
           <div className="w-12 h-[1px] bg-amber-200/40 mx-auto mt-6" />
           <p className="max-w-xl mx-auto font-sans text-xs tracking-wider text-stone-400 font-light leading-relaxed">
-            Commune with our generative master perfumer. By mapping your emotional aura, environment,
-            and memories, our server-side olfactory matrix compiles a completely unique custom fragrance formulation.
+            Commune with our master perfumer. By mapping your emotional aura, environment,
+            and memories, our olfactory matrix compiles a completely unique custom fragrance formulation.
           </p>
         </div>
 
@@ -366,7 +366,7 @@ export default function BespokeCreator({ onAddBespokeToCart }: BespokeCreatorPro
                         <AlertCircle className="w-3.5 h-3.5 text-amber-500 shrink-0 mt-0.5" />
                         <div>
                           <strong className="text-amber-500 font-medium font-mono">Demo Mode Active</strong> — 
-                          Server-side Gemini AI matches on the fly once a <code className="font-mono text-bg bg-stone-900 rounded px-1 py-0.5 text-amber-500">GEMINI_API_KEY</code> is enabled in the <strong className="text-[#E5E5E5]">Settings &gt; Secrets</strong> panel of AI Studio. Enjoy this curated local blend in the meantime!
+                          Olfactory profiling is compiled on the fly once a valid <code className="font-mono text-bg bg-stone-900 rounded px-1 py-0.5 text-amber-500">GEMINI_API_KEY</code> is enabled in the server environment. Enjoy this curated local blend in the meantime!
                         </div>
                       </div>
                     )}
