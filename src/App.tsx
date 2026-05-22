@@ -254,22 +254,16 @@ export default function App() {
                   {/* Left Column: Ambient bottle image vessel */}
                   <div 
                     onClick={() => setSelectedProduct(featuredFragrance)}
-                    className="w-full md:w-5/12 aspect-[4/5] bg-black/40 border border-white/5 flex flex-col items-center justify-center p-6 relative overflow-hidden shrink-0 cursor-pointer"
+                    className="w-full md:w-5/12 aspect-[4/5] bg-black/40 border border-white/5 relative overflow-hidden shrink-0 cursor-pointer group/master-img"
                   >
                     <img
                       src={featuredFragrance.imageSrc}
                       alt={featuredFragrance.name}
-                      className="absolute inset-0 w-full h-full object-cover opacity-15 mix-blend-luminosity filter blur-[6px] group-hover:scale-110 transition-transform duration-[4s]"
+                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-[4s] group-hover/master-img:scale-105"
                     />
-                    <div className="relative z-10 transition-transform duration-[2.2s] ease-out group-hover:scale-105 group-hover:translate-y-[-6px]">
-                      <div className="absolute inset-x-0 bottom-4 h-12 bg-black/80 blur-2xl rounded-full scale-75 opacity-90" />
-                      <img
-                        src={featuredFragrance.imageSrc}
-                        alt={featuredFragrance.name}
-                        className="w-[140px] md:w-[175px] h-auto object-contain drop-shadow-[0_25px_50px_rgba(0,0,0,0.85)]"
-                      />
-                    </div>
-                    <div className="absolute bottom-4 left-4 flex items-center space-x-2 text-[7.5px] font-mono tracking-widest text-white/30 uppercase">
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/10 opacity-50" />
+                    
+                    <div className="absolute bottom-4 left-4 flex items-center space-x-2 text-[7.5px] font-mono tracking-widest text-white/30 uppercase z-10">
                       <span>AGED IN WALNUT</span>
                       <span className="w-1.5 h-1.5 rounded-full bg-amber-500/50 animate-ping" />
                     </div>

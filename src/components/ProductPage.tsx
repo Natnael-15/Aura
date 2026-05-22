@@ -490,8 +490,8 @@ export default function ProductPage({
                       <span className="font-mono text-[10px] text-amber-500/80">£{remProd.price}</span>
                     </div>
 
-                    <div className="aspect-square bg-black/40 border border-white/5 relative flex items-center justify-center p-2 h-14 w-14 overflow-hidden rounded-none self-center">
-                      <img src={remProd.imageSrc} alt={remProd.name} className="h-full w-full object-contain filter group-hover:scale-105 transition-all duration-550" />
+                    <div className="aspect-square bg-black/40 border border-white/5 relative flex items-center justify-center h-14 w-14 overflow-hidden rounded-none self-center">
+                      <img src={remProd.imageSrc} alt={remProd.name} className="h-full w-full object-cover filter group-hover:scale-105 transition-all duration-550" />
                     </div>
 
                     <span className="block font-mono text-[7px] text-white/40 uppercase text-center group-hover:text-white transition-colors">
