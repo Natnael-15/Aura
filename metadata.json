@@ -1,0 +1,6 @@
+{
+  "name": "AURA Luxury Fragrances",
+  "description": "An immersive cinematic storefront featuring modular multi-layered parallax effects, deep elegant typography, and a bespoke fragrance matcher powered by server-side Gemini AI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
