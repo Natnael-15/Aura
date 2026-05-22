@@ -2,15 +2,14 @@
 
 AURA is an immersive cinematic storefront for high-end bespoke fragrances. It features modular multi-layered parallax scrolling, elegant typography, fluid micro-interactions, and a personalized sensory profiling engine.
 
+<p align="left">
+  <a href="https://decoy-rust.vercel.app" target="_blank">
+    <img src="https://img.shields.io/badge/Live_Demo-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Storefront Demo" />
+  </a>
+</p>
+
 > [!NOTE]
 > This project is a demonstration of modern creative frontend engineering, responsive design, and dynamic client-server interactions.
-
----
-
-## Repository & Live Links
-
-- **GitHub Repository:** [https://github.com/Natnael-15/Aura](https://github.com/Natnael-15/Aura)
-- **Live Storefront Demo:** [https://decoy-rust.vercel.app](https://decoy-rust.vercel.app)
 
 ---
 
