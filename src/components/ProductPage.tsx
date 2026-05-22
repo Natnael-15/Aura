@@ -156,33 +156,27 @@ export default function ProductPage({
                 </AnimatePresence>
               </div>
 
-              {/* Blur background liquid layout */}
-              <img
-                src={fragrance.imageSrc}
-                alt={fragrance.name}
-                referrerPolicy="no-referrer"
-                className="absolute inset-0 w-full h-full object-cover opacity-20 filter blur-xl transition-all duration-[3.5s] scale-105"
-              />
-
               {/* Scent highlight pool */}
               <div 
                 className="absolute inset-0 opacity-10 mix-blend-color pointer-events-none transition-all duration-700 hover:opacity-15"
                 style={{ backgroundColor: fragrance.fluidColor }}
               />
 
-              {/* Bottle main frame representation */}
+              {/* Full-bleed luxury photography */}
               <motion.div 
-                className="relative z-10 scale-105 transition-transform duration-700 hover:scale-110"
+                className="absolute inset-0 w-full h-full"
                 layoutId={`product-image-${fragrance.id}`}
               >
-                <div className="absolute inset-x-0 bottom-4 h-12 bg-black/80 blur-2xl rounded-full scale-75 opacity-90" />
                 <img
-                  src={fragrance.imageSrc || "/src/assets/images/aura_luxury_perfume.png"}
+                  src={fragrance.imageSrc}
                   alt={fragrance.name}
                   referrerPolicy="no-referrer"
-                  className="w-[200px] md:w-[240px] h-[260px] md:h-[320px] object-contain drop-shadow-[0_30px_60px_rgba(0,0,0,0.9)]"
+                  className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
                 />
               </motion.div>
+
+              {/* Subtle overlay gradient */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/20 opacity-60 pointer-events-none" />
 
               {/* Virtual Atomizer trigger button */}
               <button

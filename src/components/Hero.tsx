@@ -219,19 +219,17 @@ export default function Hero({ onSelectProduct }: HeroProps) {
                 style={{ zIndex: zIdx }}
               >
                 {/* Visual Card Vessel */}
-                <div className="relative w-full h-full p-2 bg-black/45 border border-white/5 group hover:border-amber-500/20 shadow-2xl overflow-hidden pointer-events-auto select-none transition-colors duration-300">
-                  {/* Subtle depth lighting overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-tr from-white/0 via-white/5 to-white/0 opacity-40" />
-
-                  {/* Bottle highlight background */}
-                  <div className="absolute inset-x-2 top-2 bottom-8 h-10 bg-black/80 blur-lg rounded-full scale-75 opacity-80" />
-
+                <div className="relative w-full h-full bg-black/45 border border-white/5 group hover:border-amber-500/20 shadow-2xl overflow-hidden pointer-events-auto select-none transition-colors duration-300">
+                  {/* Full-bleed luxury photography */}
                   <img
                     src={bot.imageSrc}
                     alt={bot.name}
                     referrerPolicy="no-referrer"
-                    className="w-full h-full object-contain filter drop-shadow-[0_15px_30px_rgba(0,0,0,0.85)]"
+                    className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-[2s] ease-out"
                   />
+
+                  {/* Subtle depth lighting overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/10 opacity-40" />
 
                   {/* Overlay name and tag on hover */}
                   <AnimatePresence>

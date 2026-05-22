@@ -126,32 +126,24 @@ export default function ScentCard({ fragrance, onAddToCart, onSelectProduct }: S
       {/* 3. Pure Image Frame Window */}
       <div 
         onClick={() => onSelectProduct && onSelectProduct(fragrance)}
-        className="relative aspect-[4/5] bg-[#0A0A0A] overflow-hidden flex items-center justify-center p-8 group border-b border-white/5 cursor-pointer"
+        className="relative aspect-[4/5] bg-[#0A0A0A] overflow-hidden group border-b border-white/5 cursor-pointer"
       >
-        {/* Slow scaling background asset */}
+        {/* Full-bleed luxury photography */}
         <img
           src={fragrance.imageSrc}
           alt={fragrance.name}
           referrerPolicy="no-referrer"
-          className="absolute inset-0 w-full h-full object-cover opacity-25 mix-blend-luminosity filter blur-sm group-hover:scale-110 transition-transform duration-[3.5s] ease-out"
+          className="absolute inset-0 w-full h-full object-cover transition-transform duration-[3.5s] ease-out group-hover:scale-105"
         />
-
-        {/* Floating bottle layout (Foreground focus) */}
-        <div className="relative z-10 transition-transform duration-[2.2s] ease-out group-hover:scale-105 group-hover:translate-y-[-8px]">
-          <div className="absolute inset-x-0 bottom-4 h-12 bg-black/60 blur-xl rounded-full scale-75 opacity-70 group-hover:scale-90 transition-all duration-1000" />
-          <img
-            src={fragrance.imageSrc}
-            alt={fragrance.name}
-            referrerPolicy="no-referrer"
-            className="w-[180px] md:w-[210px] h-[240px] md:h-[280px] object-contain drop-shadow-2xl z-10 relative"
-          />
-        </div>
 
         {/* Ambient colored shadow box representing liquid depth */}
         <div
-          className="absolute inset-0 opacity-10 pointer-events-none mix-blend-color transition-opacity group-hover:opacity-20 duration-[2.2s]"
+          className="absolute inset-0 opacity-15 pointer-events-none mix-blend-color transition-opacity group-hover:opacity-25 duration-[2.2s]"
           style={{ backgroundColor: fragrance.fluidColor }}
         />
+
+        {/* Subtle shadow overlay for text readability/mood */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent opacity-65 transition-opacity duration-500 group-hover:opacity-45" />
 
         {/* Spray Overlay Trigger Prompt */}
         <button

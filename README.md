@@ -3,7 +3,7 @@
 AURA is an immersive cinematic storefront for high-end bespoke fragrances. It features modular multi-layered parallax scrolling, elegant typography, fluid micro-interactions, and a personalized sensory profiling engine.
 
 <p align="left">
-  <a href="https://decoy-rust.vercel.app" target="_blank">
+  <a href="https://aura-olfactory.vercel.app" target="_blank">
     <img src="https://img.shields.io/badge/Live_Demo-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Storefront Demo" />
   </a>
 </p>
