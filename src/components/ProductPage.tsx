@@ -10,6 +10,8 @@ interface ProductPageProps {
   allProducts: Fragrance[];
   onSelectProduct: (fragrance: Fragrance) => void;
   onSprayScent?: (fragrance: Fragrance) => void;
+  onCartOpen: () => void;
+  cartCount: number;
 }
 
 interface MistParticle {
@@ -29,7 +31,9 @@ export default function ProductPage({
   onAddToCart,
   allProducts,
   onSelectProduct,
-  onSprayScent
+  onSprayScent,
+  onCartOpen,
+  cartCount
 }: ProductPageProps) {
   const [activeSize, setActiveSize] = useState<"50ml" | "100ml">("100ml");
   const [particles, setParticles] = useState<MistParticle[]>([]);
@@ -96,7 +100,8 @@ export default function ProductPage({
     setAddedAnimation(true);
     setTimeout(() => {
       setAddedAnimation(false);
-    }, 2000);
+      onCartOpen();
+    }, 850);
   };
 
   const remainingProducts = allProducts.filter(p => p.id !== fragrance.id);
@@ -126,12 +131,29 @@ export default function ProductPage({
           <span>Exit To Catalogue</span>
         </button>
         <span className="font-serif text-sm tracking-[0.4em] uppercase text-white/95">IMMATERIAL • ATELIER</span>
-        <button 
-          onClick={onClose} 
-          className="w-8 h-8 rounded-none border border-white/10 hover:border-white/20 transition-colors flex items-center justify-center font-mono text-xs cursor-pointer text-white/60 hover:text-white"
-        >
-          ✕
-        </button>
+        
+        <div className="flex items-center space-x-4">
+          <button
+            onClick={onCartOpen}
+            className="relative flex items-center justify-center text-stone-300 hover:text-white transition-colors w-8 h-8 border border-white/10 hover:border-white/20 cursor-pointer focus:outline-none"
+            title="Open cart drawer"
+          >
+            <ShoppingBag className="w-4 h-4 transition-transform duration-300 hover:scale-110" />
+            {cartCount > 0 && (
+              <span className="absolute -top-1.5 -right-1.5 bg-amber-500 text-black font-mono text-[8px] w-4 h-4 rounded-full flex items-center justify-center font-bold border border-black/25">
+                {cartCount}
+              </span>
+            )}
+          </button>
+          
+          <button 
+            onClick={onClose} 
+            className="w-8 h-8 rounded-none border border-white/10 hover:border-white/20 transition-colors flex items-center justify-center font-mono text-xs cursor-pointer text-white/60 hover:text-white"
+            title="Exit to catalogue"
+          >
+            ✕
+          </button>
+        </div>
       </div>
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 mt-12">

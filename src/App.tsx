@@ -157,6 +157,8 @@ export default function App() {
               allProducts={SIGNATURE_FRAGRANCES}
               onSelectProduct={(newFrag) => setSelectedProduct(newFrag)}
               onSprayScent={(frag) => setActiveScentAura(frag)}
+              onCartOpen={() => setIsCartOpen(true)}
+              cartCount={totalCartCount}
             />
             {/* Minimalist architectural luxury credit footer for product detail page */}
             <footer className="bg-[#070606] border-t border-stone-950 py-16 text-center select-none">
